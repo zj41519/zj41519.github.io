@@ -21531,7 +21531,9 @@ show();
   /* ---------------- 安装到桌面 / 主屏 ---------------- */
   var deferred = null, instBtn = null, instEl = null;
   var MIRROR_HOST = "https://gaoshu-tiku.pages.dev";
-  var DOWNLOAD_PAGE = location.host === "gaoshu-tiku.pages.dev" ? (location.protocol + "//" + location.host + "/download") : (MIRROR_HOST + "/download");
+  var GH_HOST = "https://zj41519.github.io";
+  var ON_BACKUP_HOST = (location.host === "gaoshu-tiku.pages.dev" || location.host === "zj41519.github.io");
+  var DOWNLOAD_PAGE = ON_BACKUP_HOST ? (location.protocol + "//" + location.host + "/download") : (GH_HOST + "/download");
   var APK_URL = location.protocol + "//" + location.host + "/app/gaoshu-tiku.apk";
   var APK_ZIP_URL = location.protocol + "//" + location.host + "/app/gaoshu-tiku.apk.zip";
 
@@ -21603,11 +21605,11 @@ show();
       toast(isHandheld() ? "开始保存安装包，完成后点通知或去「文件管理 › 下载」安装" : "开始下载安卓安装包，完成后在浏览器「下载」里查看");
     }).catch(function () {
       restore();
-      if (location.host === "gaoshu-tiku.pages.dev") {
+      if (ON_BACKUP_HOST) {
         toast("下载没有成功，请长按按钮复制链接换浏览器打开");
       } else {
-        toast("当前线路保存被拦，正在打开备用线路下载页");
-        location.href = MIRROR_HOST + "/download";
+        toast("当前线路保存被拦，正在打开国内备用下载页");
+        location.href = GH_HOST + "/download";
       }
     });
   }
@@ -21714,7 +21716,7 @@ show();
       var hadController = !!navigator.serviceWorker.controller;
       var reloading = false;
       var SW_SEEN_KEY = "gsx_sw_seen_v";
-      var PAGE_VER = "gsx-v18";
+      var PAGE_VER = "gsx-v19";
       var PAGE_VER_EMPTY = "__" + "APP_PAGE_VER_VALUE__";
       if (PAGE_VER && PAGE_VER !== PAGE_VER_EMPTY) window.__APP_PAGE_VER__ = PAGE_VER;
       var swChecking = false;

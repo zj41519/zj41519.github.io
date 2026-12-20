@@ -70,7 +70,7 @@ code{background:#1A263B;padding:2px 6px;border-radius:5px;font-size:12px;color:#
 
     <a class="btn" id="dl-apk" href="/app/gaoshu-tiku.apk">直接下载安装包</a>
     <a class="btn2" id="dl-zip" href="/app/gaoshu-tiku.apk.zip">下载压缩包（解压后安装）</a>
-    <a class="btn2" href="https://gaoshu-tiku.pages.dev/download">主站下载不动？走备用线路下载页</a>
+    <a class="btn2" href="https://zj41519.github.io/download">主站下载不动？走国内备用下载页</a>
     <p class="tip" id="dl-state" style="margin:0 0 10px"></p>
 
     <p class="tip">点完如果没反应，往下看第 2 条；安装时系统只问一次「是否允许安装此应用」，装完不再提示。</p>
@@ -132,9 +132,9 @@ code{background:#1A263B;padding:2px 6px;border-radius:5px;font-size:12px;color:#
       if (state) state.textContent = "已开始保存，去通知栏或「文件管理 › 下载」里点开安装。";
     }).catch(function () {
       link.textContent = label; link.style.pointerEvents = "";
-      if (location.hostname !== "gaoshu-tiku.pages.dev") {
-        if (state) state.textContent = "当前线路取文件失败，正在切到备用线路…";
-        location.href = "https://gaoshu-tiku.pages.dev/download";
+      if (location.hostname !== "gaoshu-tiku.pages.dev" && location.hostname !== "zj41519.github.io") {
+        if (state) state.textContent = "当前线路取文件失败，正在切到国内备用线路…";
+        location.href = "https://zj41519.github.io/download";
       } else if (state) {
         state.textContent = "取文件时被拦了，请长按按钮复制链接，换 QQ 浏览器打开本页再点。";
       }
