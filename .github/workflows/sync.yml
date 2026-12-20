@@ -2,7 +2,7 @@ name: 自动同步线上最新版
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -31,7 +31,6 @@ jobs:
           test "$(stat -c%s "$tmp/index.html")" -gt 500000
           grep -q 'PAGE_VER = "gsx-' "$tmp/index.html"
           grep -q 'AUTO_META' "$tmp/index.html"
-          test "$(stat -c%s "$tmp/app/gaoshu-tiku.apk")" -gt 500000 2>/dev/null || true
           test "$(stat -c%s "$tmp/gaoshu-tiku.apk")" -gt 500000
           cp "$tmp/index.html" index.html
           cp "$tmp/download.html" download.html
