@@ -1,5 +1,5 @@
 /* 高数题库 Service Worker：页面有缓存时 3 秒内没拿到线上就先用缓存，后台继续更新；离线回退缓存；更新自动接管 */
-const V = "gsx-v19";
+const V = "gsx-v20";
 const CORE = ["/", "/index.html", "/manifest.webmanifest", "/logo-192.png", "/logo-512.png"];
 const NAV_WAIT_MS = 3200;
 
