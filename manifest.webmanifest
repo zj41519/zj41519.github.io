@@ -1,0 +1,17 @@
+{
+  "name": "高数题库 · 上册七章 下册五章",
+  "short_name": "高数题库",
+  "description": "高等数学全册刷题：章章有思路提示与分步解析，考点标注、错题重做，装到桌面可离线刷。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1220",
+  "theme_color": "#1e4d86",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "/logo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
