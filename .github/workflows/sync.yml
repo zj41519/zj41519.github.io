@@ -1,0 +1,55 @@
+name: 自动同步线上最新版
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 从正式站拉取最新页面与安装包
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          base="https://gsxzs.pages.dev"
+          curl -fsSL --retry 3 --retry-delay 3 --max-time 90 "$base/" -o "$tmp/index.html"
+          curl -fsSL --retry 3 --retry-delay 3 --max-time 60 "$base/download" -o "$tmp/download.html"
+          curl -fsSL --retry 3 --retry-delay 3 --max-time 60 "$base/about" -o "$tmp/about.html"
+          curl -fsSL --retry 3 --retry-delay 3 --max-time 60 "$base/manifest.webmanifest" -o "$tmp/manifest.webmanifest"
+          curl -fsSL --retry 3 --retry-delay 3 --max-time 60 "$base/sw.js" -o "$tmp/sw.js"
+          curl -fsSL --retry 3 --retry-delay 3 --max-time 60 "$base/logo-192.png" -o "$tmp/logo-192.png"
+          curl -fsSL --retry 3 --retry-delay 3 --max-time 60 "$base/logo-512.png" -o "$tmp/logo-512.png"
+          curl -fsSL --retry 3 --retry-delay 3 --max-time 120 "$base/app/gaoshu-tiku.apk" -o "$tmp/gaoshu-tiku.apk"
+          curl -fsSL --retry 3 --retry-delay 3 --max-time 120 "$base/app/gaoshu-tiku.apk.zip" -o "$tmp/gaoshu-tiku.apk.zip"
+          # 基本完整性校验：防止把错误页或残缺包同步上去
+          test "$(stat -c%s "$tmp/index.html")" -gt 500000
+          grep -q 'PAGE_VER = "gsx-' "$tmp/index.html"
+          grep -q 'AUTO_META' "$tmp/index.html"
+          test "$(stat -c%s "$tmp/app/gaoshu-tiku.apk")" -gt 500000 2>/dev/null || true
+          test "$(stat -c%s "$tmp/gaoshu-tiku.apk")" -gt 500000
+          cp "$tmp/index.html" index.html
+          cp "$tmp/download.html" download.html
+          cp "$tmp/about.html" about.html
+          cp "$tmp/manifest.webmanifest" manifest.webmanifest
+          cp "$tmp/sw.js" sw.js
+          cp "$tmp/logo-192.png" logo-192.png
+          cp "$tmp/logo-512.png" logo-512.png
+          mkdir -p app
+          cp "$tmp/gaoshu-tiku.apk" app/gaoshu-tiku.apk
+          cp "$tmp/gaoshu-tiku.apk.zip" app/gaoshu-tiku.apk.zip
+          touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "已是最新，无变化"
+          else
+            git commit -m "自动同步线上最新版 $(date -u '+%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
