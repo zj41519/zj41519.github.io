@@ -21663,13 +21663,13 @@ show();
       '<div class="gsx-ins-h"><b>装到桌面，像 App 一样打开</b><button type="button" class="gsx-ins-x">关闭</button></div>' +
       '<p class="gsx-ins-sub">装好以后：独立窗口、没有地址栏，断网也能刷已经看过的题。</p>' +
       '<ol class="gsx-ins-steps">' + steps + "</ol>" + go +
-      '<div class="gsx-ins-foot"><span>网址</span><code>gsxzs.pages.dev</code><button type="button" class="gsx-ins-cp">复制</button></div>' +
+      '<div class="gsx-ins-foot"><span>网址</span><code>zj41519.github.io</code><button type="button" class="gsx-ins-cp">复制</button></div>' +
       "</div>";
     document.body.appendChild(instEl);
     instEl.querySelector(".gsx-ins-mask").addEventListener("click", closeInst);
     instEl.querySelector(".gsx-ins-x").addEventListener("click", closeInst);
     instEl.querySelector(".gsx-ins-cp").addEventListener("click", function () {
-      copyText("https://gsxzs.pages.dev/");
+      copyText("https://zj41519.github.io/");
       toast("网址已复制");
     });
     var dlApk = instEl.querySelector("#gsx-dl-apk");
@@ -21742,7 +21742,7 @@ show();
       var hadController = !!navigator.serviceWorker.controller;
       var reloading = false;
       var SW_SEEN_KEY = "gsx_sw_seen_v";
-      var PAGE_VER = "gsx-v20";
+      var PAGE_VER = "gsx-v21";
       var PAGE_VER_EMPTY = "__" + "APP_PAGE_VER_VALUE__";
       if (PAGE_VER && PAGE_VER !== PAGE_VER_EMPTY) window.__APP_PAGE_VER__ = PAGE_VER;
       var swChecking = false;
@@ -21833,7 +21833,7 @@ show();
   if (window.__gsxPlus) return;
   window.__gsxPlus = true;
 
-  var QR = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOgAAADoAQAAAADN0pXVAAABNklEQVR4nO2YwY6DMAxE36v6/788e3BI00svgZKNigQEz4EZ2XFsGz5cj0/gD/0H6BOsVQAjGSxrcp7USwBEEiPmsCzKeVYvluZyLoNlTc7Tevs1KL74vwugMRAXY3Uy+gReUZxY69zL6lq9zaWVq8zLsijnSb19x3bfdsuanCfRcqaVrYwoqPeyugjt8Vw+FRmS1pqcZ9Ek4Et1BLJtvZFWRTK8I9lS74EqLWGV0izB6nz02bevSWsaKqDNqpyn9y8peVpdQ7l733iWkPY8vt2zX3hAJeQjiomWt7eMZ/O2HO8bWV2fryCx9UhNrZvPNypJt0jeNT+/zTeogtKybenfEVWSEEjL1CuwOhd9m+ekDybZtZ4c5xttGGsdxXey+kI/CKYqZ00rNxblfNL5+9X//tDvoH/ULXfqkgZFSwAAAABJRU5ErkJggg==";
+  var QR = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOgAAADoAQAAAADN0pXVAAABNElEQVR4nO2YsZLEIAxDpZv8/y+/K2wT5ootjmTjZZaCIaiINDZGxujF+HkFftEPQA/JscJIjjl3mnJe1CskySHTkhk7PTmv6pVTcwzOnZ6cL0IjrFQ2N2F1H+o/ce7B6mL0kEpk5LE5d5pyXtWbCRy1OZYPs7oP9ZzA4x56mtV9qEAwL1HOgp6cl+NrSVg1Z4mmK+dVvU6VkkMqsdrRXxmdh9jpq0aAe3JeRnH5yUpnYFt/ZU+HNk1H2Oi+nP+NiqjH54cYBmTD+nzePUhEHpOa99U71A6zgcSOeo+5L3Ity2n15Lyod3KRRiZ6hk3v3/l9g6jOU7/Uk/NyP+gpuqX5UVY3682B0z+nqd41n3MgMtBsXa/OhtdVsKpd6sn5qveNVGnqIDflfNn7xhv/+0Xfg/4C7R6OpCjIkjAAAAAASUVORK5CYII=";
   var UI_KEY = "gsx_ui_v1";
   var UI = { theme: "auto", size: 1 };
   try {
@@ -22068,7 +22068,7 @@ show();
     wrap.appendChild(el("div", "gsx-sh-guide", "答案与解析在网页里 · 每道题都有思路和分步解答"));
     var foot = el("div", "gsx-sh-foot");
     foot.innerHTML = '<img class="gsx-sh-qr" src="' + QR + '" alt="扫码打开">' +
-      '<div class="gsx-sh-url"><b>gsxzs.pages.dev</b><span>高数 · 全十二章 · 一题一解</span></div>';
+      '<div class="gsx-sh-url"><b>zj41519.github.io</b><span>高数 · 全十二章 · 一题一解</span></div>';
     wrap.appendChild(foot);
 
     var box = el("div", "gsx-share-card");
